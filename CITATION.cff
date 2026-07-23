@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use NeuroCircuit-AI, cite the software release and the evidence sources documented in references/evidence_sources.yaml."
+title: "NeuroCircuit-AI"
+type: software
+version: 0.2.0
+date-released: 2026-07-18
+license: MIT
+abstract: "An explainable, biologically constrained recurrent-circuit platform for controlled attention and working-memory perturbation experiments."
+keywords:
+  - computational neuroscience
+  - recurrent neural network
+  - computational psychiatry
+  - working memory
+  - explainable AI
+

@@ -1,0 +1,62 @@
+experiment_name: pilot_three_seed_study
+output_dir: outputs
+device: cpu
+seeds: [11, 22, 33]
+
+task:
+  dt_ms: 20
+  fixation_ms: 200
+  cue_ms: 200
+  delay_ms: 400
+  distractor_ms: 120
+  post_distractor_delay_ms: 200
+  probe_ms: 200
+  distractor_probability: 0.5
+  input_noise: 0.03
+
+model:
+  hidden_units: 64
+  excitatory_fraction: 0.8
+  time_constant_ms: 100
+  activation: relu
+
+training:
+  epochs: 80
+  batches_per_epoch: 18
+  batch_size: 96
+  learning_rate: 0.002
+  weight_decay: 0.00001
+  activity_regularization: 0.00001
+  validation_trials: 1024
+  patience: 20
+  delay_curriculum_ms: [200, 400, 800]
+
+evaluation:
+  trials: 1500
+  decode_trials: 1000
+  delay_sweep_ms: [200, 400, 800]
+  bootstrap_samples: 1000
+  calibration_bins: 12
+
+perturbations:
+  severities: [0.0, 0.25, 0.5, 0.75]
+  types:
+    - reduced_inhibition
+    - random_population_scaling
+    - recurrent_disconnection
+    - excitatory_disconnection
+    - neural_noise
+    - reduced_gain
+    - combined_inhibition_noise
+
+rescue:
+  candidates: 7
+
+baselines:
+  enabled: true
+  types: [gru, lstm]
+
+statistics:
+  alpha: 0.05
+  primary_metrics: [accuracy, distractor_cost, target_decoding, state_drift, functional_connectivity_strength]
+
