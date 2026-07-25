@@ -1,0 +1,54 @@
+experiment_name: quickstart
+output_dir: outputs
+device: cpu
+seeds: [11]
+
+task:
+  dt_ms: 20
+  fixation_ms: 200
+  cue_ms: 200
+  delay_ms: 400
+  distractor_ms: 120
+  post_distractor_delay_ms: 200
+  probe_ms: 200
+  distractor_probability: 0.5
+  input_noise: 0.03
+
+model:
+  hidden_units: 48
+  excitatory_fraction: 0.8
+  time_constant_ms: 100
+  activation: relu
+
+training:
+  epochs: 60
+  batches_per_epoch: 15
+  batch_size: 64
+  learning_rate: 0.002
+  weight_decay: 0.00001
+  activity_regularization: 0.00001
+  validation_trials: 512
+  patience: 15
+  delay_curriculum_ms: [200, 400, 800]
+
+evaluation:
+  trials: 512
+  decode_trials: 400
+  delay_sweep_ms: [200, 400, 800]
+  bootstrap_samples: 300
+  calibration_bins: 10
+
+perturbations:
+  severities: [0.0, 0.25, 0.5, 0.75]
+  types: [reduced_inhibition, recurrent_disconnection, neural_noise, combined_inhibition_noise]
+
+rescue:
+  candidates: 6
+
+baselines:
+  enabled: false
+  types: [gru, lstm]
+
+statistics:
+  alpha: 0.05
+  primary_metrics: [accuracy, distractor_cost, target_decoding, state_drift, functional_connectivity_strength]

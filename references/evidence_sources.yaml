@@ -1,0 +1,47 @@
+schema_version: 1
+sources:
+  - id: baydili_2025_diagnostics
+    title: "Artificial Intelligence in Psychiatry: A Review of Biological and Behavioral Data Analyses"
+    authors: ["Ismail Baydili", "Burak Tasci", "Gulay Tasci"]
+    journal: Diagnostics
+    year: 2025
+    volume: 15
+    article: 434
+    doi: 10.3390/diagnostics15040434
+    license: CC BY 4.0
+    supplied_file: diagnostics-15-00434.pdf
+    evidence_used:
+      - pages: [23, 24]
+        theme: Open datasets, reproducibility, and multimodal research readiness
+      - pages: [24, 25]
+        theme: Explainability, generalizability, privacy, bias, and multi-center validation
+      - page: 26
+        theme: Ethical deployment and limits of opaque or demographically narrow models
+  - id: distefano_2024_brainsci
+    title: "Decoding Schizophrenia: How AI-Enhanced fMRI Unlocks New Pathways for Precision Psychiatry"
+    authors:
+      - Valeria Di Stefano
+      - Martina D'Angelo
+      - Francesco Monaco
+      - et al.
+    journal: Brain Sciences
+    year: 2024
+    volume: 14
+    article: 1196
+    doi: 10.3390/brainsci14121196
+    license: CC BY 4.0
+    supplied_file: brainsci-14-01196-v2.pdf
+    evidence_used:
+      - pages: [3, 5]
+        theme: Working-memory and executive-function activation differences
+      - pages: [5, 8]
+        theme: Resting-state and task-related network dysconnectivity
+      - pages: [11, 12]
+        theme: Interpretability, temporal baselines, privacy, and methodological matching
+      - pages: [12, 15]
+        theme: Heterogeneity, external validation, and ethical limitations
+interpretation_boundary:
+  - These reviews motivate research measurements and controls; they do not validate the RNN.
+  - Hidden-state correlation is not equivalent to BOLD fMRI connectivity.
+  - No patient diagnosis, prognosis, or treatment inference is implemented.
+

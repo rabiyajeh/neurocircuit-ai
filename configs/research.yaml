@@ -1,0 +1,61 @@
+experiment_name: main_multiseed_study
+output_dir: outputs
+device: cpu
+seeds: [11, 22, 33, 44, 55, 66, 77, 88, 99, 110]
+
+task:
+  dt_ms: 20
+  fixation_ms: 300
+  cue_ms: 200
+  delay_ms: 800
+  distractor_ms: 160
+  post_distractor_delay_ms: 400
+  probe_ms: 200
+  distractor_probability: 0.5
+  input_noise: 0.03
+
+model:
+  hidden_units: 128
+  excitatory_fraction: 0.8
+  time_constant_ms: 100
+  activation: relu
+
+training:
+  epochs: 100
+  batches_per_epoch: 25
+  batch_size: 128
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  activity_regularization: 0.0001
+  validation_trials: 2048
+  patience: 15
+  delay_curriculum_ms: [400, 800, 1200]
+
+evaluation:
+  trials: 4096
+  decode_trials: 2000
+  delay_sweep_ms: [400, 800, 1200]
+  bootstrap_samples: 2000
+  calibration_bins: 15
+
+perturbations:
+  severities: [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.75]
+  types:
+    - reduced_inhibition
+    - random_population_scaling
+    - recurrent_disconnection
+    - excitatory_disconnection
+    - neural_noise
+    - reduced_gain
+    - combined_inhibition_noise
+
+rescue:
+  candidates: 11
+
+baselines:
+  enabled: true
+  types: [gru, lstm]
+
+statistics:
+  alpha: 0.05
+  primary_metrics: [accuracy, distractor_cost, target_decoding, state_drift, functional_connectivity_strength]
